@@ -1,230 +1,81 @@
-<!DOCTYPE html>
-<html lang="ar">
-
-<head>
-    <meta charset="UTF-8">
-    <title>تسجيل الدخول</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="icon" type="image/png" href="assets/img/favicon.png">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <meta http-equiv="pragma" content="no-cache">
-    <meta http-equiv="expires" content="-1">
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/app.js"></script>
-	
-	<link rel="stylesheet" href="assets/css/assets.css" />
-
-
-
-
- 
-		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-		
-		<meta http-equiv="cache-control" content="CACHE">
-		<meta name="copyright" content="IRAQSOFT -Software Solutions & Design ">
-		<meta name="author" content="IRAQSOFT - Software Solutions & Design">
-		        <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
- 
-
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-
-<!-- PWA Manifest for Push Notifications -->
-<script>
-function setCookie(cname,cvalue,exdays) {
-var d = new Date();
-d.setTime(d.getTime() + (exdays*24*60*60*1000));
-var expires = "expires=" + d.toGMTString();
-document.cookie = cname+"="+cvalue+"; "+expires;
-}
-function getCookie(cname) {
-var name = cname + "=";
-var ca = document.cookie.split(';');
-for(var i=0; i<ca.length; i++) {
-var c = ca[i];
-while (c.charAt(0)==' ') c = c.substring(1);
-if (c.indexOf(name) == 0) {
-return c.substring(name.length, c.length);
-}
-}
-return "";
-}
-function checkCookie() {
-var user=getCookie("username");
-if (user != "") {
-document.getElementById("username").value = user;
-}
-}
-</script>
-</head>
-
-
- <body  class="rtl" onLoad="checkCookie()">
-    <div class="hidden">$(if chap-id)</div>
-    <form name="sendin" action="$(link-login-only)" method="post" class="hidden">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دلتا | أهلاً 2027</title>
+<script src="assets/js/config.js"></script>
+<style>
+@font-face{font-family:T;src:url(assets/fonts/Tajawal-Bold.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#f7f8ff;font:16px T,Arial;background:#050923;min-height:100vh;background-image:radial-gradient(ellipse at 50% 20%,#30326988,transparent 54%),radial-gradient(ellipse at 0 60%,#56245d66,transparent 50%),linear-gradient(#04071c,#111942 70%,#060a20)}
+canvas{position:fixed;inset:0;pointer-events:none}
+main{width:min(432px,94%);margin:auto;position:relative;padding:18px 0 22px}
+header,button,a,.row,header b,nav,.tabs{display:flex;align-items:center;justify-content:center;gap:8px}
+header,.row{justify-content:space-between}
+header{font-size:15px;padding:0 4px}svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+header b svg{color:#ffdb96;width:28px;height:28px}
+button,a,select,input{font:inherit;color:inherit;border:0;text-decoration:none;cursor:pointer}
+button,a{background:none;transition:.18s}button:active,a:active{transform:scale(.96)}
+#sound{font-size:13px;border-radius:30px;padding:8px 12px;border:1px solid #ffffff38;background:#121735;white-space:nowrap}
+#sound[aria-pressed=true]{color:#ffe29a;border-color:currentColor}
+section{text-align:center;padding:clamp(16px,4vh,44px) 0 20px;text-shadow:0 2px 10px #060921}
+small{font:bold 11px Arial;letter-spacing:4px;color:#ffdda1;display:flex;justify-content:center;align-items:center;gap:12px}
+small:before,small:after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#ffda94)}small:before{transform:rotate(180deg)}
+.year{font:bold clamp(88px,15vh,134px)/1 Georgia,serif;direction:ltr;letter-spacing:-.055em;padding-right:.055em;background:linear-gradient(#fff7da 15%,#f6bd59 46%,#ffe9a3 52%,#c97f30 78%,#ffdf91);-webkit-background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #824b27) drop-shadow(0 0 17px #ffbd4738)}
+h1{font-size:23px;margin:6px 0 0}h1 span{font-size:16px;color:#ffce77;margin:0 10px}
+article,dialog{color:white;border:1px solid #ffffff32;background:linear-gradient(145deg,#202953f7,#0c1331fa);border-radius:26px;padding:22px;box-shadow:0 20px 60px #03041970,inset 0 1px #ffecbd30}
+h2{font-size:21px;margin:0 0 14px}
+.tabs{background:#090f2c;border-radius:14px;padding:4px;gap:2px}
+.tabs>*{flex:1;height:41px;border-radius:11px;color:#bac4e1;font-size:15px}
+.tabs .on{background:#343f69;color:#ffe09e;box-shadow:inset 0 0 0 1px #ffda8f55}
+label{display:block;margin:16px 0 6px;font-size:15px}
+input:not([type=checkbox]),select{width:100%;border:1px solid #ffffff32;border-radius:13px;height:49px;background:#090e29;padding:0 14px;outline-color:#ffd890}
+input:not([type=checkbox]){cursor:text;text-align:right;font-size:17px}input::placeholder{color:#929bb8;font-size:15px}
+.row{margin:13px 0 17px}.row label{margin:0;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:5px}input[type=checkbox]{accent-color:#fcd183;width:17px;height:17px}
+select{width:62%;height:40px;font-size:14px;padding:0 7px;color:#d8def4}
+.go{background:linear-gradient(105deg,#efac4d,#ffe7a7 60%,#ffca73);color:#1a1430;height:50px;width:100%;border-radius:14px;font-size:18px;box-shadow:0 5px 20px #ffbd461c}
+nav{margin:19px 0 0}nav a{flex:1;flex-direction:column;font-size:13px;color:#c2cce7}nav a:first-child,a:hover,button:hover:not(.go){color:#ffda8f}
+#msg{color:#ffe1a1;background:#ffffff10;border-radius:10px;padding:10px;font-size:14px}
+dialog{width:min(380px,90%)}dialog::backdrop{background:#03061cc9}dialog p{line-height:1.7}
+@media(max-width:370px){header{font-size:12px}article{padding:15px}.tabs>*{font-size:13px}#sound{padding:7px}h1{font-size:20px}}
+@media(max-height:740px){main{padding-top:10px}section{padding:12px 0}.year{font-size:80px}article{padding:16px}nav{margin-top:14px}}
+</style></head><body>
+<canvas aria-hidden="true"></canvas>
+<div hidden>$(if chap-id)
+<form name="sendin" action="$(link-login-only)" method="post" class="hidden">
         <input type="hidden" name="username" />
         <input type="hidden" name="password" />
         <input type="hidden" name="dst" value="$(link-orig)" />
         <input type="hidden" name="popup" value="true" />
 		<input type="hidden" name="speed" value="false" />
     </form>
-      <script type="text/javascript" src="md5.js"></script>
-   
-
-
-   
-    <script type="text/javascript" language="javascript">
-      function rem() {
-        var uname = document.getElementById("uname").value;
-       var passw = document.getElementById("password").value;
-        var speed = document.getElementById("speed").value;
-        var rem = document.getElementById("remember").checked;
-        if (rem == true) {
-          var date = new Date();
-          date.setTime(date.getTime() + 5 * 1000);
-          var expires = date.toGMTString();
-          date.setTime(date.getTime() + 259200 * 1000);
-          var expire = date.toGMTString();
-          document.cookie = "uname=" + uname + ";expires=" + expire + "";
-          document.cookie = "passw=" + passw + ";expires=" + expire + "";
-          document.cookie = "speed=" + speed + ";expires=" + expire + "";
-          document.cookie = "error=1;expires=" + expires + "";
-        } else {
-          return;
-        }
-      }
-      function getCookie2() {
-        var date = new Date();
-        date.setTime(date.getTime() + 5 * 1000);
-        var expires = date.toGMTString();
-        var SP = document.cookie.split(";");
-        for (i = 0; i < SP.length; i++) {
-          name_value = SP[i];
-          str = name_value.substring(0, 6);
-          if (str.indexOf("uname") !== -1) {
-            uname = name_value.split("=");
-            uname = uname[1];
-          }
-          if (str.indexOf("passw") !== -1) {
-            passw = name_value.split("=");
-            passw = passw[1];
-          }
-          if (str.indexOf("speed") !== -1) {
-            speed = name_value.split("=");
-            speed = speed[1];
-          }
-          if (str.indexOf("error") !== -1) {
-            return;
-          }
-        }
-        if (uname != "") {
-          document.cookie = "error=1;expires=" + expires + "";
-// getCookie2();
-          window.location.href =
-            "login?username=" +
-            uname +
-            "&password=" +
-            passw +
-            "&speed=" +
-            speed +
-            "";
-        }
-      }
-      getCookie2();
-    </script>
-    <script src="assets/js/md5.js"></script>
-    <script>
-       function doLogin() {
-    var user = document.login.username.value;
-
-    // لو كارت: خلي الباسورد = اليوزر
-    document.sendin.username.value = user;
-    document.sendin.password.value = hexMD5('$(chap-id)' + user + '$(chap-challenge)');
-
-    document.sendin.submit();
-    return false;
+<script src="assets/js/md5.js"></script>
+<script>
+function doLogin(){
+ const a=document.forms.sendin,b=document.forms.login;
+ a.username.value=b.username.value;
+ a.password.value=hexMD5('$(chap-id)' + b.password.value + '$(chap-challenge)');
+ a.speed.value=b.speed.value;
+ a.submit();return false
 }
-
-    </script>
-    <div class="hidden">$(endif)</div>
-    
-    <div class="moon-glow"></div>
-    <div class="main-card">
-        <!-- Header -->
-        <div class="header-section">
-            <div class="logo-icon">
-                <img src="assets/img/adha.png" alt="رمضان كريم" class="logo-img">
-            </div>
-            <h2 class="title-text">عيد إضحي مبارك</h2>
-            <p class="subtitle-text">كل عام وأنتم بخير</p>
-			 <div id="clock">Loading...</div>  <script  type="text/javascript">  function refrClock()  {  var d=new Date();  var s=d.getSeconds();  var m=d.getMinutes();  var h=d.getHours();  var day=d.getDay();  var date=d.getDate();  var month=d.getMonth();  var year=d.getFullYear();  var days=new Array("الاحد","الاثنين","الثلاثاء","الاربعاء","الخميس","الجمعة","السبت");  var months=new Array("يناير","فبراير","مارس","ابريل","ماي","يونيو","يوليو","اغسطس","سبتمبر","اكتوبر","نوفمبر","ديسمبر");  var am_pm;  if (s<10) {s="0" + s}  if (m<10) {m="0" + m}  if (h>12) {h-=12;am_pm = "مساءً."}  else {am_pm="صباحاً."}  if (h<10) {h="0" + h}  document.getElementById("clock").innerHTML=days[day] + " " + date + " من " + months[month] + " " + year + "   |   الساعة الان " + h + ":" + m + ":" + s + " " + am_pm;  setTimeout("refrClock()",1000);  }  refrClock();</script>
-
-        </div>
-
-        <!-- Custom Tabs -->
-        <div class="tabs-wrapper">
-            <button class="tab-btn active" data-target="user-tab">مستخدم</button>
-            <button class="tab-btn" data-target="card-tab">كارت</button>
-  <a href="https://laksa19.github.io/myqr" style="text-decoration:none">  <button class="cta-btn" data-target="user-tab">QRبركود</button></a>
-        </div>
-		
-	
- 
-        <!-- Main Form -->
-        <form name="login" id="login-form" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif) autocomplete="off">
-            <input type="hidden" name="dst" value="$(link-orig)">
-            <input type="hidden" name="popup" value="true">
-<p class="formbox ex" id="button_Show">
-         <p class="formbox">
-            <div id="login-fields">
-                <div class="form-group">
-
-
-                    <input type="text" id="uname" name="username" class="input-field" placeholder=" " required improve-input rm-white-spaces to-arabic-numbers />
-                    <label for="username" id="user-label" class="floating-label">اسم المستخدم</label>
-                </div>
-                <div class="form-group" id="pass-group">
-                    <input type="password" id="password" name="password" class="input-field" placeholder=" " autocomplete="new-password">
-                    <label for="password" class="floating-label">كلمة المرور</label>
-					
-		
-                </div>
-            </div>
-
-            <!-- Notification Area -->
-            <div id="error-msg" class="alert alert-danger hidden">
-                <span>$(error)</span>
-		
-
-            </div >
-        <input
-            checked
-            id="remember"
-            type="checkbox"
-            name="remember"
-            style="margin-top: 10px"
-          />
-          <font size="3"> <b style="font-size: smaller"> حفظ الكرت </b> </font>
-
-
-            <!-- Submit Button -->
-            <button type="submit" id="submit-btn" class="cta-btn">تسجيل الدخول</button>
-        </form>
-<br >
-		  <select id="speed" name="speed">
-<option value="55987b0d-ca6d-464f-93c8-gamal" selected>السرعة الافتراضيه للكرت</option>
-<option value="55987b0d-ca6d-464f-93c8-db9ac4a08888">سرعه بطيئة 512 </option>
+</script>$(endif)</div>
+<main>
+<header><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20h.1"/></svg> <span id="brand">دلتا</span></b><button type="button" id="sound" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></svg> <span>الصوت</span></button></header>
+<section><small dir="ltr">HAPPY NEW YEAR</small><div class="year">2027</div><h1><span>✦</span>كل عام وأنتم بخير<span>✦</span></h1></section>
+<article><h2>تسجيل الدخول</h2>
+<div class="tabs"><button id="card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 10h20M6 15h3"/></svg> كارت</button><button id="user"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21a8 8 0 0 1 16 0M8 7a4 4 0 1 1 8 0a4 4 0 1 1-8 0"/></svg> مستخدم</button><a href="https://laksa19.github.io/myqr"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4v4M15 21h1"/></svg> مسح QR</a></div>
+<form name="login" action="$(link-login-only)" method="post" autocomplete="off">
+<input type="hidden" name="dst" value="$(link-orig)"><input type="hidden" name="popup" value="true">
+<label for="uname" id="title">رقم الكارت</label><input id="uname" name="username" required placeholder="أدخل رقم الكارت" autocapitalize="none" spellcheck="false">
+<select hidden style="width:100%;margin-top:8px" id="saved" aria-label="الكروت السابقة"><option value="">اختر كارت سابق</option></select>
+<div id="pw" hidden><label for="password">كلمة المرور</label><input id="password" name="password" type="password" autocomplete="current-password"></div>
+<div class="row"><select name="speed" aria-label="سرعة الإنترنت"><option value="55987b0d-ca6d-464f-93c8-gamal" selected>السرعة الافتراضية</option>
+<option value="55987b0d-ca6d-464f-93c8-db9ac4a08888">512 كيلوبت </option>
 <option value="55987b0d-ca6d-464f-93c8-db9ac4a08000" >سرعة عادية 1 ميجا</option>
 <option value="55987b0d-ca6d-464f-93c8-db9ac4a08111">سرعة متوسطة 2 ميجا</option>
 <option value="55987b0d-ca6d-464f-93c8-db9ac4a08222">سرعة عالية 4 ميجا</option>
- </select>
-
-	      </div >
-
-		 
-    <!-- Bottom Navbar -->
-    <div class="bottom-navbar">
-        <a href="login.html" class="nav-item active">
+ </select><label><input type="checkbox" id="remember">تذكّرني</label></div>
+<p role="status" id="msg" hidden>$(error)</p>
+<button type="submit" class="go">اتصل بالإنترنت <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+</form></article>
+<nav><a href="login.html" class="nav-item active">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -256,17 +107,102 @@ document.getElementById("username").value = user;
             </svg>
             <span>تواصل معنا</span>
         </a>
-    </div>
+    </nav></main>
+<script>
+const el=id=>document.getElementById(id),cfg=HotspotConfig,f=document.forms.login,m=el('msg'),u=el('uname'),p=el('password'),remember=el('remember');
+el('brand').textContent=cfg.networkName;
+let card;
+function mode(c){
+ card=c;el('saved').hidden=!card||el('saved').length<2;
+ for(const id of ['card','user']){
+ const active=(id==='card')===c;el(id).classList.toggle('on',active);el(id).setAttribute('aria-pressed',active)}
+ el('pw').hidden=c;p.disabled=c;p.value='';
+ el('title').textContent=c?'رقم الكارت':'اسم المستخدم';u.placeholder='أدخل '+el('title').textContent;
+}
+el('card').onclick=()=>mode(true);el('user').onclick=()=>mode(false);
+mode(cfg.defaultAuthMode==='card');
+const preview=false;
+if(m.textContent.trim() && !m.textContent.startsWith('$'))m.hidden=false;
+function notice(s){m.textContent=s;m.hidden=false}
+try{
+ if(!preview){
+ const saved=el('saved');
+ for(const n of (JSON.parse(localStorage.getItem('savedUsernames'))||[]).slice(0,5))saved.add(new Option(n,n));
+ saved.hidden=!card||saved.length<2;saved.onchange=()=>{if(saved.value)u.value=saved.value}
+ }
+ const v=JSON.parse(localStorage.getItem('deltaLogin27'));
+ if(!preview&&v){mode(v.card);u.value=v.user;remember.checked=true;if([...f.speed.options].some(o=>o.value===v.speed))f.speed.value=v.speed}
+}catch(e){}
+f.onsubmit=function(e){
+ if(preview)e.preventDefault();
+ u.value=u.value.trim();
+ if(!u.value){notice('أدخل بيانات الدخول');return false}
+ if(preview){notice('دي معاينة فقط، الاتصال الفعلي من شبكة دلتا.');return false}
+ try{
+ if(remember.checked&&card){
+ const old=JSON.parse(localStorage.getItem('savedUsernames'))||[];
+ localStorage.setItem('savedUsernames',JSON.stringify([u.value,...old.filter(n=>n!==u.value)].slice(0,5)))}
+ if(remember.checked)localStorage.setItem('deltaLogin27',JSON.stringify({card,user:u.value,speed:f.speed.value}));else localStorage.removeItem('deltaLogin27')}catch(err){}
+ if(card){p.disabled=false;p.value=cfg.userEqualPassword?u.value:''}
+ if(document.forms.sendin){e.preventDefault();return doLogin()}
+};
+remember.onchange=()=>{if(!remember.checked&&!preview)try{localStorage.removeItem('deltaLogin27')}catch(e){}};
+</script>
+<script>
+(()=>{
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),btn=el('sound'),rnd=Math.random,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,stars,bursts=[],last=0,prev=0,ac,noise,on=false;
+function size(){
+ w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,1.6);
+ cv.width=w*d;cv.height=h*d;cv.style.width=w+'px';cv.style.height=h+'px';ctx.scale(d,d);
+ stars=Array.from({length:Math.min(420,w*.44)},()=>[rnd()*w,rnd()*h,rnd()*1.4+.3,rnd()*6]);
+}
+function pop(){
+ if(!on||document.hidden)return;
+ const t=ac.currentTime;
+ function hit(time,len,freq,amp){
+ const s=ac.createBufferSource(),g=ac.createGain(),b=ac.createBiquadFilter();
+ s.buffer=noise;b.type='bandpass';b.frequency.value=freq;b.Q.value=.7;
+ g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(amp,time+.009);g.gain.exponentialRampToValueAtTime(.0001,time+len);
+ s.connect(b);b.connect(g);g.connect(ac.destination);s.start(time,0,len)}
+ hit(t,.88,220,.47);hit(t,.27,880,.1);
+ for(let i=0;i<12;i++)hit(t+.12+rnd()*.65,.08,2400+rnd()*3000,.028);
+}
+btn.onclick=async()=>{
+ try{
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);let a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=rnd()*2-1}
+ on=!on;if(on){await ac.resume();if(still)pop();else{launch(performance.now(),.17,.19,0);last=performance.now()}}else await ac.suspend();
+ btn.setAttribute('aria-pressed',on);btn.querySelector('span').textContent=on?'كتم':'الصوت'
+ }catch(e){on=false;btn.querySelector('span').textContent='غير متاح'}
+};
+const palette=['#ffd075','#ff94bc','#80dfff','#ffdda0','#ba9eff'];
+function launch(t,x,y,k){
+ const rays=Array.from({length:78},(_,i)=>[i*2.4,.33+.67*rnd(),rnd(),rnd()]);
+ bursts.push({t,x:w*x,y:h*y,r:Math.min(w*.24,157)*(.8+rnd()*.45),col:palette[k],rays});pop()
+}
+function frame(t){
+ if(!still)requestAnimationFrame(frame);
+ if(t-prev<32&&prev)return;prev=t;
+ if(!still&&t-last>1250){last=t;let x=.06+rnd()*.24;launch(t,rnd()<.5?x:1-x,.1+rnd()*(w>760?.62:.21),Math.floor(rnd()*5))}
+ ctx.clearRect(0,0,w,h);
+ for(const [x,y,r,a] of stars){ctx.fillStyle='#ffe6b3';ctx.globalAlpha=.48+.35*Math.sin(t*.001+a);ctx.fillRect(x,y,r,r);if(r>1.54){ctx.fillRect(x-2,y,6,.8);ctx.fillRect(x,y-2,.8,6)}}
+ ctx.globalCompositeOperation='lighter';
+ bursts=bursts.filter(b=>t-b.t<2300);
+ for(const b of bursts){
+ let age=(t-b.t)/2300,rad=b.r*(1-Math.pow(1-age,4));
+ let glow=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);glow.addColorStop(0,b.col);glow.addColorStop(1,'transparent');ctx.globalAlpha=.26*(1-age);ctx.fillStyle=glow;ctx.fillRect(b.x-b.r,b.y-b.r,b.r*2,b.r*2);
+ for(const [a,l,z,q] of b.rays){
+ let x=Math.cos(a)*l*rad,y=Math.sin(a)*l*rad,g=age*age*b.r*(.45+z*.5);
+ ctx.fillStyle=ctx.strokeStyle=q>.82?'#fff3c9':b.col;
+ ctx.globalAlpha=(1-age)*(.55+.45*Math.sin(z*32+t*.01));ctx.lineWidth=.55+q;
+ ctx.beginPath();ctx.moveTo(b.x+x,b.y+y+g);ctx.lineTo(b.x+x*.87,b.y+y*.87+g*.76);ctx.stroke();
+ for(let j=0;j<7;j++){let v=1-j*.084;ctx.globalAlpha=(1-age)*(1-j/7);ctx.fillRect(b.x+x*v,b.y+y*v+g*v*v,j?1:2,j?1:2)}
+ }}
+ ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1
+}
+function start(){size();bursts=[];last=performance.now();launch(last-620,.12,.18,0);launch(last-450,.9,.24,1);if(w>740)launch(last-890,.78,.53,2);if(still){prev=0;frame(last)}}
+start();addEventListener('resize',start);if(!still)requestAnimationFrame(frame);
+})();
+</script>
 
-    <script>
-        // Inline quick logic for error handling visual
-        const errorMsg = "$(error)";
-        if (errorMsg && errorMsg.length > 2 && !errorMsg.includes("$")) {
-            document.getElementById('error-msg').classList.remove('hidden');
-        }
-    </script>
-
-			   
-</body>
-
-</html>
+</body></html>
